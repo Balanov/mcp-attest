@@ -304,7 +304,7 @@ Add `badge:` to the action and commit the file it writes:
     badge: .github/badges/mcp-attest.json
 ```
 
-The action writes a shields.io endpoint and prints the markdown for your README. The badge shows the highest severity the last run found, so a regression appears on the front page instead of in a log. Commit the JSON with any auto-commit step, for example:
+The action writes a shields.io endpoint and prints the markdown for your README. The badge shows the highest severity the last run found, so a regression appears on the front page instead of in a log. It reflects a live test (`mode: test`); in `check` and `suite` modes the step is skipped, because those modes do not produce a severity summary. Commit the JSON with any auto-commit step, for example:
 
 ```yaml
 - uses: stefanzweifel/git-auto-commit-action@v5
