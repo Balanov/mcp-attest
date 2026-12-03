@@ -6,7 +6,7 @@
 
 ### Added
 
-- The GitHub Action can write a shields.io endpoint (`badge:` input), so a repository can show the highest severity its last run found in its own README. The endpoint is written even when the run fails, and an unreadable report produces an explicit `unknown` badge instead of a green one.
+- The GitHub Action can write a shields.io endpoint (`badge:` input), so a repository can show the highest severity its last run found in its own README. The endpoint is written even when the run fails, and an unreadable report produces an explicit `unknown` badge instead of a green one. It is written for `mode: test`, the mode that produces a severity summary.
 - CI now runs the action itself against the bundled vulnerable server and checks the endpoint it writes, so the badge path cannot rot silently.
 
 ### Fixed
