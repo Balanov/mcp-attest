@@ -99,7 +99,7 @@ runs:
         attest "${args[@]}"
 
     - name: Write the badge endpoint
-      if: always() && inputs.badge != ''
+      if: always() && inputs.badge != '' && inputs.mode == 'test'
       shell: bash
       run: |
         set +e
