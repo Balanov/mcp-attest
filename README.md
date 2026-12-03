@@ -292,6 +292,26 @@ That is what turns "our agent policy is enforced" from a sentence in a security 
 
 The action fails the job on any critical or high finding, and the SARIF output lands in code scanning next to the rest of the repository's security results.
 
+### Show the result in your README
+
+Add `badge:` to the action and commit the file it writes:
+
+```yaml
+- uses: Balanov/mcp-attest@v1
+  with:
+    policy: .attest/policy.json
+    command: "python my_server.py"
+    badge: .github/badges/mcp-attest.json
+```
+
+The action writes a shields.io endpoint and prints the markdown for your README. The badge shows the highest severity the last run found, so a regression appears on the front page instead of in a log. Commit the JSON with any auto-commit step, for example:
+
+```yaml
+- uses: stefanzweifel/git-auto-commit-action@v5
+  with:
+    file_pattern: .github/badges/mcp-attest.json
+```
+
 ## What mcp-attest is not
 
 - Not a gateway, proxy or enforcement point. It cannot block a call.
