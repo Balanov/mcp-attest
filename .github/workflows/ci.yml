@@ -79,9 +79,27 @@ jobs:
           attest suite export --policy examples/live-policy.json --out /tmp/suite.json --name self-check
           attest suite validate --suite /tmp/suite.json
 
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the action against the vulnerable example server
+        continue-on-error: true
+        uses: ./
+        with:
+          policy: examples/live-policy.json
+          command: python examples/servers/orders_server.py
+          badge: .github/badges/mcp-attest.json
+      - name: The badge endpoint exists and is valid
+        run: |
+          test -f .github/badges/mcp-attest.json
+          python -c "import json; d=json.load(open('.github/badges/mcp-attest.json')); assert d['schemaVersion']==1 and d['label']=='mcp-attest' and d['message']; print('badge ok:', d)"
   publish:
     needs: test
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') && contains(github.ref_name, '.')
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
