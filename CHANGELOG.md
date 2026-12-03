@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## [1.3.0] — 2026-12-03
+
+### Added
+
+- The GitHub Action can write a shields.io endpoint (`badge:` input), so a repository can show the highest severity its last run found in its own README. The endpoint is written even when the run fails, and an unreadable report produces an explicit `unknown` badge instead of a green one.
+- CI now runs the action itself against the bundled vulnerable server and checks the endpoint it writes, so the badge path cannot rot silently.
+
+### Fixed
+
+- The README told people to use `Balanov/mcp-attest@v0`, and that tag did not exist, so the action could not be resolved. The moving major tag `v1` exists now and the docs point at it.
+- The publish job no longer runs for moving major tags, which carry no dot; pushing `v1` used to start a PyPI publish of the previous version and fail.
+
+
 ## [1.2.3] — 2026-11-25
 
 ### Fixed
