@@ -1,0 +1,50 @@
+name: posture
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install mcp-attest
+        run: pip install mcp-attest
+      - name: Measure the MCP registry
+        run: |
+          day=$(date -u +%Y-%m-%d)
+          mkdir -p posture
+          attest posture --stride 20 --delay 1.5 --timeout 10 --out "posture/$day.md" --json "posture/$day.json"
+      - name: Keep the latest report and the history
+        run: |
+          day=$(date -u +%Y-%m-%d)
+          if [ ! -f "posture/$day.md" ]; then
+            day=$(ls -1 posture/*.md 2>/dev/null | grep -v latest | tail -n 1 | xargs basename | sed "s/\.md$//")
+          fi
+          cp "posture/$day.md" posture/latest.md
+          python scripts/posture_history.py "$day"
+          {
+            echo "## MCP posture - $day"
+            echo
+            cat "posture/$day.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Record the numbers of this repository
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/record_metrics.py
+      - name: Commit the measurement
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posture metrics
+          git diff --cached --quiet && echo "nothing to commit" || git commit -m "posture: measure the MCP registry ($(date -u +%Y-%m-%d))"
+          git push
