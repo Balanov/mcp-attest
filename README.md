@@ -312,6 +312,21 @@ The action writes a shields.io endpoint and prints the markdown for your README.
     file_pattern: .github/badges/mcp-attest.json
 ```
 
+## Public posture of the MCP registry
+
+`attest posture` measures the servers the official registry lists, without calling a tool on any of them. The 2026-12-03 run over every 20th of the 1770 servers that publish an HTTP remote found:
+
+| | |
+|---|---|
+| servers measured | 89 |
+| answered the handshake | 85 |
+| **opened a session with no credentials** | **33 (38.8%)** |
+| **of those that returned a manifest, expose a shell, file, network or database tool** | **17 of 32 (53.1%)** |
+
+No host names are in the report: a server that accepts an unauthenticated session is a disclosure, and that decision belongs to the operator. The method is three requests per server - `initialize`, `notifications/initialized`, `tools/list` - with no fuzzing and no tool calls, and the same stride picks the same servers tomorrow.
+
+Full report: https://github.com/Balanov/mcp-attest/discussions/11 · reproduce it with `attest posture --stride 20 --delay 1.5`.
+
 ## What mcp-attest is not
 
 - Not a gateway, proxy or enforcement point. It cannot block a call.
