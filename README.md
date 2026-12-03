@@ -314,18 +314,11 @@ The action writes a shields.io endpoint and prints the markdown for your README.
 
 ## Public posture of the MCP registry
 
-`attest posture` measures the servers the official registry lists, without calling a tool on any of them. The 2026-12-03 run over every 20th of the 1770 servers that publish an HTTP remote found:
+`attest posture` measures the servers the official registry lists, without calling a tool on any of them: at most three requests per server (`initialize`, `notifications/initialized`, `tools/list`), no fuzzing, and no host names in the report - a server that accepts an unauthenticated session is a disclosure, and that decision belongs to the operator.
 
-| | |
-|---|---|
-| servers measured | 89 |
-| answered the handshake | 85 |
-| **opened a session with no credentials** | **33 (38.8%)** |
-| **of those that returned a manifest, expose a shell, file, network or database tool** | **17 of 32 (53.1%)** |
+The measurement runs every week in CI and is committed to [`posture/`](posture): the newest report is [`posture/latest.md`](posture/latest.md) and the history is in `posture/history.json`. The first run, on 2026-12-03 over every 20th of the 1770 servers that publish an HTTP remote, found 33 of the 85 that answered (38.8%) opening a session with no credentials, and 17 of the 32 that returned a manifest (53.1%) exposing a shell, file, network or database tool.
 
-No host names are in the report: a server that accepts an unauthenticated session is a disclosure, and that decision belongs to the operator. The method is three requests per server - `initialize`, `notifications/initialized`, `tools/list` - with no fuzzing and no tool calls, and the same stride picks the same servers tomorrow.
-
-Full report: https://github.com/Balanov/mcp-attest/discussions/11 · reproduce it with `attest posture --stride 20 --delay 1.5`.
+Reproduce it: `attest posture --stride 20 --delay 1.5`.
 
 ## What mcp-attest is not
 
