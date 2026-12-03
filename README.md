@@ -283,7 +283,7 @@ That is what turns "our agent policy is enforced" from a sentence in a security 
 ## Use it in CI
 
 ```yaml
-- uses: Balanov/mcp-attest@v0
+- uses: Balanov/mcp-attest@v1
   with:
     policy: .attest/policy.json
     command: "python my_server.py"
