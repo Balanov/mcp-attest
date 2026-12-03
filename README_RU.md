@@ -282,7 +282,7 @@ attest verify --bundle bundle.json
 ## CI
 
 ```yaml
-- uses: Balanov/mcp-attest@v0
+- uses: Balanov/mcp-attest@v1
   with:
     policy: .attest/policy.json
     command: "python my_server.py"
