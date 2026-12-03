@@ -1,0 +1,18 @@
+[
+  {
+    "date": "2026-12-03",
+    "answered": 85,
+    "closed": 52,
+    "delay": 1.5,
+    "measured": 89,
+    "open_exposing_sensitive_tools": 17,
+    "open_with_a_manifest": 32,
+    "open_without_credentials": 33,
+    "publishing_resource_metadata": 61,
+    "registry_population": 1770,
+    "sensitive_tools_in_open_servers": 71,
+    "stride": 20,
+    "tools_in_open_servers": 553,
+    "unreachable": 4
+  }
+]
