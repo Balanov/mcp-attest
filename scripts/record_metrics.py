@@ -42,19 +42,32 @@ try:
 except Exception as error:  # noqa: BLE001 - the ledger must survive an API hiccup
     record["repo"] = {"error": str(error)[:120]}
 
-try:
-    views = fetch("https://api.github.com/repos/%s/%s/traffic/views" % (OWNER, NAME), auth=True)
-    clones = fetch("https://api.github.com/repos/%s/%s/traffic/clones" % (OWNER, NAME), auth=True)
-    referrers = fetch("https://api.github.com/repos/%s/%s/traffic/popular/referrers" % (OWNER, NAME), auth=True)
-    record["traffic_14d"] = {
-        "views": views.get("count", 0),
-        "unique_views": views.get("uniques", 0),
-        "clones": clones.get("count", 0),
-        "unique_clones": clones.get("uniques", 0),
-        "referrers": [{"referrer": r["referrer"], "count": r["count"]} for r in (referrers or [])[:8]],
-    }
-except Exception as error:  # noqa: BLE001
-    record["traffic_14d"] = {"error": str(error)[:120]}
+# The traffic endpoints answer 403 to the workflow token. They are recorded
+# only when a user token with push access is provided as TRAFFIC_TOKEN.
+traffic_token = os.environ.get("TRAFFIC_TOKEN", "")
+if traffic_token:
+    def traffic(path):
+        request = urllib.request.Request(
+            "https://api.github.com/repos/%s/%s/traffic/%s" % (OWNER, NAME, path),
+            headers={"User-Agent": "balanov-metrics", "Authorization": "Bearer " + traffic_token,
+                     "Accept": "application/vnd.github+json"},
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.loads(response.read().decode())
+
+    try:
+        views = traffic("views")
+        clones = traffic("clones")
+        referrers = traffic("popular/referrers")
+        record["traffic_14d"] = {
+            "views": views.get("count", 0),
+            "unique_views": views.get("uniques", 0),
+            "clones": clones.get("count", 0),
+            "unique_clones": clones.get("uniques", 0),
+            "referrers": [{"referrer": r["referrer"], "count": r["count"]} for r in (referrers or [])[:8]],
+        }
+    except Exception as error:  # noqa: BLE001
+        record["traffic_14d"] = {"error": str(error)[:120]}
 
 record["pypi_last_month"] = {}
 for package in PYPI:
