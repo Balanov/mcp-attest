@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## [1.3.1] — 2026-12-04
+
+### Added
+
+- The GitHub Action declares Marketplace branding (shield icon, blue).
+- A weekly workflow measures the official MCP registry and commits the report to `posture/`, keeps its history, and records the public numbers of the repository in `metrics/`.
+
+### Changed
+
+- The README points at the weekly posture report and the weekly announcements instead of a single run.
+- The traffic recording step runs only when a user token is provided; the workflow token cannot read the traffic endpoints.
+- The workflows run on the current checkout and the current `setup-python` major.
+
+
 ## [1.3.0] — 2026-12-03
 
 ### Added
