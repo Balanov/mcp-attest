@@ -24,6 +24,18 @@
   </p>
 </div>
 
+**The problem.** The access control of an MCP server is usually tested by reading the code, not by calling the server as each identity it has to handle.
+
+**What you get.**
+
+- Probes a live server over stdio or HTTP as every identity in your policy.
+- Checks token signature, issuer, audience and expiry - not just the HTTP status.
+- Detects policy drift: the case where the server allows what the policy forbids.
+- Emits signed evidence and a SARIF report, so a failed gate is auditable.
+- One command, usable in CI as it is.
+- Works against a server you run and against a server you cannot change.
+
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/Balanov/mcp-attest/main/docs/readme/demo.gif" alt="mcp-attest test output against a vulnerable MCP server: alice was allowed to call refund_order although the policy denies it, the tool description hides an instruction from the user, the ledger export returns an AWS key" width="100%">
   <p><sub>Real output from the bundled vulnerable server. Exit code 1 means a blocking finding. <a href="examples/">Examples</a> · <a href="docs/POSITIONING.md">Why this exists</a>.</sub>
