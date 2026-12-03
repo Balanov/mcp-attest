@@ -318,6 +318,8 @@ The action writes a shields.io endpoint and prints the markdown for your README.
 
 The measurement runs every week in CI and is committed to [`posture/`](posture): the newest report is [`posture/latest.md`](posture/latest.md) and the history is in `posture/history.json`. The first run, on 2026-12-03 over every 20th of the 1770 servers that publish an HTTP remote, found 33 of the 85 that answered (38.8%) opening a session with no credentials, and 17 of the 32 that returned a manifest (53.1%) exposing a shell, file, network or database tool.
 
+Each weekly report is also announced in [Announcements](https://github.com/Balanov/mcp-attest/discussions/categories/announcements), so the numbers can be watched week over week.
+
 Reproduce it: `attest posture --stride 20 --delay 1.5`.
 
 ## What mcp-attest is not
