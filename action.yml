@@ -52,6 +52,10 @@ inputs:
     required: false
     default: "MCP_ATTEST_KEY"
 
+  badge:
+    description: "Write a shields.io endpoint JSON to this path, so the repository can show the result"
+    required: false
+    default: ""
 runs:
   using: "composite"
   steps:
@@ -94,6 +98,43 @@ runs:
         if [ "${{ inputs.strict }}" = "true" ]; then args+=(--strict); fi
         attest "${args[@]}"
 
+    - name: Write the badge endpoint
+      if: always() && inputs.badge != ''
+      shell: bash
+      run: |
+        set +e
+        args=(test --policy "${{ inputs.policy }}" --json)
+        if [ -n "${{ inputs.command }}" ]; then args+=(--command "${{ inputs.command }}"); fi
+        if [ -n "${{ inputs.url }}" ]; then args+=(--url "${{ inputs.url }}"); fi
+        attest "${args[@]}" > "$RUNNER_TEMP/attest-report.json"
+        set -e
+        python - "${{ inputs.badge }}" "$RUNNER_TEMP/attest-report.json" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" <<'PY'
+import json, pathlib, sys
+badge_path, report_path, repo, branch = sys.argv[1:5]
+path = pathlib.Path(badge_path)
+path.parent.mkdir(parents=True, exist_ok=True)
+try:
+    summary = json.load(open(report_path, encoding="utf-8"))[
+        "summary"]
+except Exception:
+    path.write_text(json.dumps({"schemaVersion": 1, "label": "mcp-attest", "message": "unknown", "color": "lightgrey"}, indent=2) + chr(10), encoding="utf-8")
+    raise SystemExit(0)
+critical = summary.get("critical", 0)
+high = summary.get("high", 0)
+medium = summary.get("medium", 0)
+if critical:
+    message, color = str(critical) + " critical", "critical"
+elif high:
+    message, color = str(high) + " high", "orange"
+elif medium:
+    message, color = str(medium) + " medium", "yellow"
+else:
+    message, color = "no findings", "brightgreen"
+path.write_text(json.dumps({"schemaVersion": 1, "label": "mcp-attest", "message": message, "color": color}, indent=2) + chr(10), encoding="utf-8")
+print("badge written to " + badge_path)
+print("commit it, then add this to the README:")
+print("[![mcp-attest](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + badge_path + ")](https://github.com/Balanov/mcp-attest)")
+PY
     - name: Upload SARIF findings
       if: (inputs.mode == 'test' || inputs.mode == 'suite') && inputs.sarif != ''
       uses: github/codeql-action/upload-sarif@v3
