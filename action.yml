@@ -2,6 +2,10 @@ name: "mcp-attest"
 description: "Fail the build when an MCP server does not enforce the access control you wrote."
 author: "Balanov.PRO"
 
+branding:
+  icon: "shield"
+  color: "blue"
+
 inputs:
   mode:
     description: "test = live conformance against a server; check = audit a recorded trace; suite = run a portable suite"
