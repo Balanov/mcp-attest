@@ -21,6 +21,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
     <a href="https://pypi.org/project/mcp-attest/"><img src="https://img.shields.io/pypi/v/mcp-attest.svg?color=2fd9a6" alt="PyPI version"></a>
     <a href="https://pypi.org/project/mcp-attest/"><img src="https://img.shields.io/pypi/pyversions/mcp-attest.svg" alt="Python 3.10+"></a>
+    <a href="https://github.com/Balanov/mcp-attest"><img src="https://img.shields.io/github/stars/Balanov/mcp-attest?style=social" alt="GitHub stars"></a>
   </p>
 </div>
 
@@ -32,6 +33,7 @@
 - Checks token signature, issuer, audience and expiry - not just the HTTP status.
 - Detects policy drift: the case where the server allows what the policy forbids.
 - Emits signed evidence and a SARIF report, so a failed gate is auditable.
+- A weekly measurement of the public MCP registry: how many of those servers open a session with no credentials.
 - One command, usable in CI as it is.
 - Works against a server you run and against a server you cannot change.
 
@@ -86,6 +88,10 @@ cd mcp-attest
 python -m pip install -e ".[dev]"
 python -m unittest discover -s tests -v
 ```
+
+**Track it.** [Star the repository](https://github.com/Balanov/mcp-attest) if the harness does its job · [Releases](https://github.com/Balanov/mcp-attest/releases) · [Changelog](CHANGELOG.md) · [Weekly measurement in Announcements](https://github.com/Balanov/mcp-attest/discussions/categories/announcements)
+
+The PyPI page shows this file. The repository is where the policy format, the specification and the weekly measurement of the public registry live.
 
 ## Run it
 
