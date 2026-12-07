@@ -14,5 +14,21 @@
     "stride": 20,
     "tools_in_open_servers": 553,
     "unreachable": 4
+  },
+  {
+    "date": "2026-12-07",
+    "answered": 88,
+    "closed": 48,
+    "delay": 1.5,
+    "measured": 91,
+    "open_exposing_sensitive_tools": 20,
+    "open_with_a_manifest": 39,
+    "open_without_credentials": 40,
+    "publishing_resource_metadata": 55,
+    "registry_population": 1813,
+    "sensitive_tools_in_open_servers": 54,
+    "stride": 20,
+    "tools_in_open_servers": 358,
+    "unreachable": 3
   }
 ]

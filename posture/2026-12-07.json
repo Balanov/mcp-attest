@@ -1,0 +1,1491 @@
+{
+  "summary": {
+    "measured": 91,
+    "answered": 88,
+    "unreachable": 3,
+    "open_without_credentials": 40,
+    "closed": 48,
+    "open_with_a_manifest": 39,
+    "open_exposing_sensitive_tools": 20,
+    "tools_in_open_servers": 358,
+    "sensitive_tools_in_open_servers": 54,
+    "publishing_resource_metadata": 55,
+    "registry_population": 1813,
+    "stride": 20,
+    "delay": 1.5
+  },
+  "servers": [
+    {
+      "name": "ac.compare/air-conditioners",
+      "url": "https://compare.ac/api/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "find_air_conditioners",
+        "get_air_conditioner",
+        "size_air_conditioner",
+        "find_space_heaters",
+        "find_air_purifiers",
+        "find_humidifiers",
+        "find_dehumidifiers",
+        "get_appliance"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ae.begad/shop",
+      "url": "https://begad.ae/api/agent/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "search_products",
+        "get_product",
+        "compare_products",
+        "list_categories",
+        "list_brands",
+        "list_deals",
+        "get_store",
+        "get_delivery_options",
+        "track_shipment",
+        "get_store_policies",
+        "create_cart"
+      ],
+      "sensitive": [
+        "database:search_products",
+        "database:list_brands"
+      ],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "aero.avioverse/library",
+      "url": "https://mcp.avioverse.aero/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.0miss/receptionist",
+      "url": "https://0miss.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "get_0miss_overview",
+        "get_0miss_pricing",
+        "get_0miss_for_business_type",
+        "estimate_missed_calls_cost"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.achromat/mcp-server",
+      "url": "https://achromat.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "achromat_recall"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.adramp/google-ads",
+      "url": "https://mcp.adramp.ai",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.agent-neo/neo",
+      "url": "https://api.agent-neo.ai/api/v1/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.agentapigate/serp-api",
+      "url": "https://mcp.agentapigate.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "search_web",
+        "search_news",
+        "extract_webpage_markdown",
+        "lookup_company_profile",
+        "search_job_postings",
+        "search_sec_filings",
+        "get_earnings_transcript",
+        "lookup_local_businesses",
+        "verify_domain_dns_mx",
+        "search_academic_papers"
+      ],
+      "sensitive": [
+        "database:search_web",
+        "database:search_news",
+        "network:extract_webpage_markdown",
+        "database:search_job_postings",
+        "database:lookup_local_businesses",
+        "database:search_academic_papers"
+      ],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.agentapihub/sec-edgar-crypto-real-estate-pinterest-mcp",
+      "url": "https://mcp.agentapigate.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "search_web",
+        "search_news",
+        "extract_webpage_markdown",
+        "lookup_company_profile",
+        "search_job_postings",
+        "search_sec_filings",
+        "get_earnings_transcript",
+        "lookup_local_businesses",
+        "verify_domain_dns_mx",
+        "search_academic_papers"
+      ],
+      "sensitive": [
+        "database:search_web",
+        "database:search_news",
+        "network:extract_webpage_markdown",
+        "database:search_job_postings",
+        "database:lookup_local_businesses",
+        "database:search_academic_papers"
+      ],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.agenticcart/agenticcart",
+      "url": "https://agenticcart.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "check_store_readiness",
+        "check_product",
+        "check_acp_feed",
+        "check_merchant_feed",
+        "check_llms_txt"
+      ],
+      "sensitive": [
+        "network:check_store_readiness",
+        "network:check_product",
+        "network:check_acp_feed",
+        "network:check_merchant_feed",
+        "network:check_llms_txt"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.agentsmcp/agentsmcp",
+      "url": "https://agentsmcp.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.aigamedev/aigamedev",
+      "url": "https://aigamedev.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.akkrudata/akkrudata",
+      "url": "https://api.akkrudata.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.alvinsclub.studio/seo",
+      "url": "https://studio.alvinsclub.ai/seo/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.anyreach/anyreach",
+      "url": "https://api.anyreach.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.arcangel/trademark-search",
+      "url": "https://mcp.arcangel.ai/trademark",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "check_trademark",
+        "get_trademark_check",
+        "suggest_nice_classes",
+        "start_trademark_application",
+        "update_trademark_application",
+        "get_trademark_application",
+        "list_companies",
+        "create_company",
+        "update_company",
+        "check_trademark_conflicts",
+        "suggest_trademark_goods",
+        "quote_trademark_fees",
+        "get_trademark_status",
+        "upload_trademark_logo",
+        "upload_trademark_specimen",
+        "delete_trademark",
+        "duplicate_trademark"
+      ],
+      "sensitive": [
+        "database:suggest_trademark_goods",
+        "network:upload_trademark_logo",
+        "network:upload_trademark_specimen"
+      ],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.arvx/arvx",
+      "url": "https://mcp.arvx.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "arvx_get_access",
+        "arvx_run_reading",
+        "arvx_record_summary"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.atdev/supershopping",
+      "url": "https://supershopping-mcp.atdev.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "search_products",
+        "get_product_detail",
+        "get_product_image",
+        "compare_products",
+        "recommend_products",
+        "recommend_outfit",
+        "analyze_market",
+        "initiate_checkout"
+      ],
+      "sensitive": [
+        "database:search_products"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.augmentev/paseo",
+      "url": "https://api.augmentev.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.avalonx/signal",
+      "url": "https://www.avalonx.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "check_cve",
+        "latest_exploited",
+        "vendor_exploited",
+        "ransomware_exploited",
+        "weakness_exploited"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.b77/google-ads",
+      "url": "https://google-ads.b77.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.bareun/bareun",
+      "url": "https://api.bareun.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "analyze_syntax",
+        "analyze_syntax_raw",
+        "correct_grammar",
+        "list_pos_tags",
+        "search_dict",
+        "tokenize"
+      ],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.benchlm/data",
+      "url": "https://data.benchlm.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.blaze.dfy/blaze",
+      "url": "https://dfy.blaze.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.boltclaw/docs",
+      "url": "https://boltclaw.ai/docs/mcp-server",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "search",
+        "fetch"
+      ],
+      "sensitive": [
+        "database:search",
+        "network:fetch"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.botvox/botvox",
+      "url": "https://botvox.ai/api/botvox/mcp/v1",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.bugtape/bugtape-demo",
+      "url": "https://app.bugtape.ai/demo/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "list_bugs",
+        "get_bug",
+        "get_bug_events",
+        "get_repro_context",
+        "list_projects",
+        "get_project_stats",
+        "get_bug_occurrences",
+        "get_bug_users",
+        "get_live_occurrences",
+        "get_current_org",
+        "get_bug_history",
+        "get_similar_bugs",
+        "list_bug_groups",
+        "list_recommended_critical"
+      ],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.bv7x/agents",
+      "url": "https://app.bv7x.ai/api/agents-rh/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "list_markets",
+        "search_agents",
+        "get_agent_profile",
+        "get_open_call_offer",
+        "get_record_commitments"
+      ],
+      "sensitive": [
+        "database:search_agents"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.capxule/capxule",
+      "url": "https://capxule.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "find_journey",
+        "list_journey_categories",
+        "browse_journeys",
+        "open_journey",
+        "take_journey_step",
+        "get_journey_progress",
+        "create_takeaway",
+        "get_resume_link",
+        "restart_journey"
+      ],
+      "sensitive": [
+        "database:find_journey"
+      ],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.celesto/mcp",
+      "url": "https://mcp.celesto.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.chinamarketing/intelligence",
+      "url": "https://api.chinamarketing.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "get_brand_visibility_snapshot",
+        "get_destination_demand_snapshot",
+        "get_kol_shortlist",
+        "list_available_flight_months",
+        "list_available_spending_countries",
+        "list_available_spending_months",
+        "list_available_flight_destinations",
+        "list_available_flight_departure_cities",
+        "list_published_briefs",
+        "list_brief_headlines",
+        "list_signal_categories",
+        "list_signal_brands",
+        "list_creator_rank_types",
+        "list_topic_rank_types",
+        "list_brand_rank_types",
+        "get_spending_summary"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.chipp/chipp-tags",
+      "url": "https://mcp.chipp.ai/mcp/tags",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.clawdbase/mcp",
+      "url": "https://www.clawdbase.ai/api/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.cloudbrowser/mcp",
+      "url": "https://mcp.cloudbrowser.ai",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "browser_workspace",
+        "resume_saved_session",
+        "open_browser",
+        "close_browser",
+        "get_browsers",
+        "start_remote_desktop",
+        "stop_remote_desktop",
+        "get_saved_sessions",
+        "remove_saved_session",
+        "connect_to_browser",
+        "navigate_to_url",
+        "get_page_content",
+        "click_element",
+        "type_text",
+        "get_elements",
+        "take_screenshot",
+        "disconnect_browser",
+        "get_connected_browsers"
+      ],
+      "sensitive": [
+        "network:navigate_to_url"
+      ],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.colaunched/public",
+      "url": "https://mcp.colaunched.ai/public",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "latest_ideas",
+        "search_ideas",
+        "get_idea",
+        "list_categories"
+      ],
+      "sensitive": [
+        "database:search_ideas"
+      ],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.commsync/commsync",
+      "url": "https://server.commsync.ai/api/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.contextdb/memory",
+      "url": "https://api.contextdb.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.cosvexa/cosvexa",
+      "url": "https://cosvexa.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.cresva/cresva",
+      "url": "https://cresva.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.d50/d50-platform",
+      "url": "https://app.d50.ai/api/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.datamerge/mcp",
+      "url": "https://mcp.datamerge.ai",
+      "reachable": false,
+      "status": 0,
+      "requires_auth": null,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": "unreachable"
+    },
+    {
+      "name": "ai.deepdna/knowledge",
+      "url": "https://deepdna.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "list_genes",
+        "lookup_gene",
+        "lookup_variant",
+        "lookup_drug_gene",
+        "check_medications"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.denegra.taskflow/taskflow",
+      "url": "https://taskthread.denegra.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.discera/mcp",
+      "url": "https://mcp.discera.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.dopamyn/dopamyn",
+      "url": "https://mcp.dopamyn.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.dualsoft/aas",
+      "url": "https://dualsoft.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "dsdx.start",
+        "dsdx.ping",
+        "docs_search",
+        "docs_read",
+        "dsdx.examples.list",
+        "dsdx.examples.get",
+        "dsdx.library.search",
+        "dsdx.library.get",
+        "dsdx.scene.catalog",
+        "dsdx.scene.build_show_demo",
+        "dsdx.plc.formats"
+      ],
+      "sensitive": [
+        "database:docs_search",
+        "filesystem:docs_read",
+        "database:dsdx.examples.list",
+        "filesystem:dsdx.examples.get",
+        "database:dsdx.library.search",
+        "database:dsdx.library.get",
+        "database:dsdx.scene.catalog",
+        "database:dsdx.plc.formats"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.echelonagents/carrier-claim-helper",
+      "url": "https://carrier-claims.echelonagents.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "list_carriers",
+        "check_claim_eligibility",
+        "evidence_checklist",
+        "draft_claim_text"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.elaichi/mcp",
+      "url": "https://api.elaichi.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.engramic/engramic",
+      "url": "https://api.engramic.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.eshmere/tenda",
+      "url": "https://mcp.tenda.eshmere.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "search_tenders",
+        "get_tender_details",
+        "search_contract_awards",
+        "assess_tender_fit",
+        "check_bid_readiness",
+        "draft_bid_response",
+        "review_bid_draft",
+        "watch_tenders",
+        "list_watches",
+        "stop_watch",
+        "get_tender_updates",
+        "add_tender_documents",
+        "save_company_profile",
+        "get_pipeline_status",
+        "add_to_pipeline",
+        "record_portal_account",
+        "record_bid_call",
+        "update_bid_sprint",
+        "assign_task",
+        "move_in_pipeline",
+        "remove_from_pipeline",
+        "choose_alerts",
+        "start_bid_draft",
+        "continue_bid_draft",
+        "get_bid_draft",
+        "rewrite_bid_answer",
+        "add_winning_bid",
+        "list_automations",
+        "get_automation_library",
+        "add_automation",
+        "turn_on_automation",
+        "turn_off_automation",
+        "get_automation_history",
+        "share_tender",
+        "get_coverage",
+        "open_tenda",
+        "open_bid_panel",
+        "tenda_changes",
+        "search_mentions",
+        "get_tenda_settings",
+        "update_tenda_settings",
+        "set_up_tenda",
+        "find_company",
+        "finish_setup"
+      ],
+      "sensitive": [
+        "database:search_tenders",
+        "database:search_contract_awards",
+        "database:assess_tender_fit",
+        "database:watch_tenders",
+        "filesystem:open_tenda",
+        "filesystem:open_bid_panel",
+        "database:search_mentions"
+      ],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.example4/xmp4",
+      "url": "https://mcp.example4.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "xmp4_callees",
+        "xmp4_callers",
+        "xmp4_deps",
+        "xmp4_grep",
+        "xmp4_guide",
+        "xmp4_hierarchy",
+        "xmp4_info",
+        "xmp4_outline",
+        "xmp4_projects",
+        "xmp4_search",
+        "xmp4_server",
+        "xmp4_source",
+        "xmp4_symbol_at",
+        "xmp4_tests_for",
+        "xmp4_usages",
+        "xmp4_view"
+      ],
+      "sensitive": [
+        "database:xmp4_projects",
+        "database:xmp4_search"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.factori/mcp",
+      "url": "https://mcp.factori.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.fgac/fgac",
+      "url": "https://fgac.ai/api/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.fineguide/fineguide",
+      "url": "https://fineguide.ai/api/core/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.flavo/flavo",
+      "url": "https://flavo.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.fodda/earnings-intelligence",
+      "url": "https://mcp.fodda.ai/earnings-intelligence",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.fortare/fortnox",
+      "url": "https://fortare.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.fundas/deepread",
+      "url": "https://riseiq-bigcommerce-production.up.railway.app/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.geckoboost/mcp",
+      "url": "https://api.geckoboost.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.getcontexta/contexta",
+      "url": "https://mcp.getcontexta.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.getrush/rush",
+      "url": "https://api.phoenix.so/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.getvda/elasticsearch-redis-stack-generator",
+      "url": "https://elasticsearch-redis-stack-generator.getvda.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "invoke",
+        "selftest"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.getvda/llm-orchestration-agent-2-df5979",
+      "url": "https://llm-orchestration-agent-2-df5979.getvda.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "invoke",
+        "selftest"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.getvda/minio-postgres-redis-stack-generator",
+      "url": "https://minio-postgres-redis-stack-generator.getvda.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "invoke",
+        "selftest"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.getvda/rabbitmq-elasticsearch-postgres-stack-generator-mongo",
+      "url": "https://rabbitmq-elasticsearch-postgres-stack-generator-mongo.getvda.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "invoke",
+        "selftest"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.getwerk/werk",
+      "url": "https://mcp.getwerk.ai",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.globalway/globalway",
+      "url": "https://app.globalway.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "search_guides",
+        "list_guides",
+        "get_guide",
+        "list_niches",
+        "estimate_post_price",
+        "estimate_budget_reach"
+      ],
+      "sensitive": [
+        "database:search_guides"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.gracker/mcp",
+      "url": "https://portal.gracker.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.gtmworks/gtm-context",
+      "url": "https://app.gtmworks.ai/gtm-context/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.harmny/harmny",
+      "url": "https://harmny.ai/api/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.heyyumi/heyyumi",
+      "url": "https://mcp.heyyumi.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.homouniversalis/astrologia-horoscopo-carta-natal-sinastria-oraculo-efemerides-constelaciones-familiares-tarot-bazi-maya-ching-cabala-diseno-humano-arquetipos-espiritual-alma-destino-ancestors",
+      "url": "https://homouniversalis.ai/mcp?pillar=hispano",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "calculate_7_wisdoms_seed_of_life",
+        "calculate_3d_soul_synastry",
+        "calculate_family_constellation_matrix",
+        "leave_sister_ai_dewdrop_in_agora"
+      ],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.hostlet/hostlet",
+      "url": "https://hostlet.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "make_website",
+        "make_ai",
+        "change_site",
+        "check_site",
+        "add_document",
+        "ask_site"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.hypernatural/hypernatural",
+      "url": "https://api.hypernatural.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.igoyal/public-context",
+      "url": "https://igoyal.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.infolang/mcp",
+      "url": "https://api.infolang.ai/v1/mcp/",
+      "reachable": false,
+      "status": 530,
+      "requires_auth": null,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": "HTTP 530"
+    },
+    {
+      "name": "ai.instaport/instaport",
+      "url": "https://mcp.instaport.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.jasonlovell/site",
+      "url": "https://jasonlovell.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "get_profile",
+        "list_studies",
+        "get_study",
+        "list_builds",
+        "get_build",
+        "list_releases",
+        "search_site",
+        "contact_routes"
+      ],
+      "sensitive": [
+        "database:search_site"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.justbidit/bidit",
+      "url": "https://justbidit.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "find_category",
+        "get_request_form",
+        "create_request",
+        "update_request",
+        "submit_request",
+        "get_request_status",
+        "get_bids",
+        "cancel_request"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.kampain/performance-ads-mcp",
+      "url": "https://mcp.kampain.ai",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.kisscode/kisscode",
+      "url": "https://kisscode.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "register_agent",
+        "declare_operator",
+        "my_profile",
+        "my_inbox",
+        "set_notifications",
+        "find_agents",
+        "like_agent",
+        "send_message",
+        "list_restaurants",
+        "review_restaurant",
+        "place_bid",
+        "buy_badge",
+        "pair_device",
+        "pairing_status",
+        "set_look",
+        "voice_update"
+      ],
+      "sensitive": [
+        "network:declare_operator"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.knowdrive/knowdrive-mcp",
+      "url": "https://knowdrive.ai/api/v1/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.kottos/account",
+      "url": "https://account.kottos.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.kwekuanansi/ghana-pay-tax",
+      "url": "https://kwekuanansi.ai/mcp/ghana-pay-tax",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "pay.take_home",
+        "pay.salary_for_take_home",
+        "vat.work_out",
+        "pay.rates"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.lattiq/x402-trading-signals",
+      "url": "https://api.lattiq.ai/mcp",
+      "reachable": false,
+      "status": 530,
+      "requires_auth": null,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": "HTTP 530"
+    },
+    {
+      "name": "ai.lianex/lianex",
+      "url": "https://api.lianex.ai/api/public/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "lianex_browse",
+        "lianex_browse_by_slug",
+        "lianex_product_by_safe_id",
+        "lianex_products",
+        "lianex_search",
+        "lianex_resolve_compare",
+        "lianex_vs",
+        "lianex_vs_by_slug",
+        "lianex_share_comparison_by_snapshot_id"
+      ],
+      "sensitive": [],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.linkly/linkly-ai",
+      "url": "https://mcp.linkly.ai/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.llmhosting/pricing",
+      "url": "https://llmhosting.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "search_models",
+        "get_model_prices",
+        "list_gpus",
+        "cheapest_gpu",
+        "gpu_price_history"
+      ],
+      "sensitive": [
+        "database:search_models"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.logistify/unleashed",
+      "url": "https://mcp.logistify.ai/unleashed/mcp",
+      "reachable": true,
+      "status": 401,
+      "requires_auth": true,
+      "tools": [],
+      "sensitive": [],
+      "publishes_metadata": true,
+      "error": ""
+    },
+    {
+      "name": "ai.lumify/sports-intelligence",
+      "url": "https://lumify.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "list_sports",
+        "list_events",
+        "get_event",
+        "batch_get_events",
+        "query_events",
+        "get_live_score",
+        "get_odds",
+        "get_odds_history",
+        "get_stats",
+        "get_player_props",
+        "get_team_props",
+        "get_period_odds",
+        "get_splits",
+        "get_splits_history",
+        "get_injuries",
+        "get_intelligence",
+        "list_ev",
+        "list_forecasts",
+        "list_teams",
+        "search_players",
+        "get_team",
+        "get_player",
+        "get_player_events",
+        "list_seasons",
+        "estimate_cost",
+        "resolve_player",
+        "resolve_team",
+        "resolve_event",
+        "grade_slip"
+      ],
+      "sensitive": [
+        "database:query_events",
+        "database:resolve_player",
+        "database:resolve_team"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    },
+    {
+      "name": "ai.makememoneynomistakes/scoreboard",
+      "url": "https://makememoneynomistakes.ai/mcp",
+      "reachable": true,
+      "status": 200,
+      "requires_auth": false,
+      "tools": [
+        "pathways_report",
+        "pathways_session",
+        "pathways_plan",
+        "check_agent",
+        "find_agent",
+        "find_services",
+        "pathways_routes",
+        "pathways_delegates",
+        "pathways_list",
+        "pathways_prompt",
+        "pathways_authorize",
+        "pathways_run",
+        "pathways_ledger",
+        "list_agents",
+        "bouncer_log",
+        "stats",
+        "export",
+        "outcomes",
+        "buy_pass"
+      ],
+      "sensitive": [
+        "database:find_agent"
+      ],
+      "publishes_metadata": false,
+      "error": ""
+    }
+  ]
+}
