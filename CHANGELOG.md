@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- AT-OAUTH-008 read the `resource_metadata` URL only when another parameter came before it, so `WWW-Authenticate: Bearer resource_metadata="..."` (the form RFC 9728 shows) was reported as naming no metadata. The header is now parsed with a pattern that accepts the auth-scheme prefix, quoted or bare values, and commas inside a quoted URL.
+
 ## [1.3.1] — 2026-12-04
 
 ### Added

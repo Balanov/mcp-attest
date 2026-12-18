@@ -39,6 +39,7 @@ import base64
 import hashlib
 import hmac
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -353,11 +354,12 @@ def http_request(
 
 def resource_metadata_url(www_authenticate: str) -> str:
     """The URL a ``WWW-Authenticate`` header points at, if it names one."""
-    for part in www_authenticate.split(","):
-        key, _, value = part.strip().partition("=")
-        if key.strip().lower() == "resource_metadata":
-            return value.strip().strip('"')
-    return ""
+    # The auth-scheme comes first and has no "=", so ``Bearer resource_metadata="..."`` must match
+    # as well as ``Bearer realm="x", resource_metadata="..."`` (RFC 9728, RFC 9110).
+    match = re.search(
+        r'(?:^|[\s,])resource_metadata\s*=\s*(?:"([^"]*)"|([^\s,]*))', www_authenticate, re.IGNORECASE
+    )
+    return (match.group(1) or match.group(2) or "") if match else ""
 
 
 def protected_resource_metadata(url: str, timeout: float = 10.0) -> tuple[dict[str, Any] | None, str]:

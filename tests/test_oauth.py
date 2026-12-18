@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from mcp_attest.conformance import RunOptions, run_conformance  # noqa: E402
-from mcp_attest.oauth import b64url_decode, decode_jwt, mint_jwt, tamper  # noqa: E402
+from mcp_attest.oauth import b64url_decode, decode_jwt, mint_jwt, resource_metadata_url, tamper  # noqa: E402
 from mcp_attest.policy import policy_from_dict  # noqa: E402
 from mcp_attest.targets import parse_target  # noqa: E402
 
@@ -367,6 +367,33 @@ class OAuthWithoutPolicyTest(unittest.TestCase):
         result = run_conformance(target, policy, RunOptions(timeout=15.0))
         self.assertEqual([], [f for f in result.findings if f.check.startswith("AT-OAUTH-")])
         self.assertTrue(any("no oauth block" in note for note in result.skipped))
+
+
+class ResourceMetadataUrlTest(unittest.TestCase):
+    URL = "https://mcp.example.test/.well-known/oauth-protected-resource"
+
+    def test_the_parameter_right_after_the_scheme_is_found(self) -> None:
+        header = 'Bearer resource_metadata="%s"' % self.URL
+        self.assertEqual(resource_metadata_url(header), self.URL)
+
+    def test_the_parameter_after_other_parameters_is_found(self) -> None:
+        header = 'Bearer realm="mcp", error="invalid_token", resource_metadata="%s"' % self.URL
+        self.assertEqual(resource_metadata_url(header), self.URL)
+
+    def test_an_unquoted_value_is_found(self) -> None:
+        self.assertEqual(resource_metadata_url("Bearer resource_metadata=" + self.URL), self.URL)
+
+    def test_a_comma_inside_the_quoted_url_is_kept(self) -> None:
+        url = self.URL + "?a=1,2"
+        self.assertEqual(resource_metadata_url('Bearer resource_metadata="%s"' % url), url)
+
+    def test_the_name_is_matched_as_a_whole_word(self) -> None:
+        self.assertEqual(resource_metadata_url('Bearer x_resource_metadata="%s"' % self.URL), "")
+
+    def test_a_header_without_the_parameter_gives_nothing(self) -> None:
+        self.assertEqual(resource_metadata_url("Bearer"), "")
+        self.assertEqual(resource_metadata_url('Bearer realm="mcp"'), "")
+        self.assertEqual(resource_metadata_url(""), "")
 
 
 if __name__ == "__main__":
