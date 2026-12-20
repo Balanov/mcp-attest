@@ -20,7 +20,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from mcp_attest.conformance import RunOptions, run_conformance  # noqa: E402
-from mcp_attest.oauth import b64url_decode, decode_jwt, mint_jwt, tamper  # noqa: E402
+from mcp_attest.oauth import (  # noqa: E402
+    b64url_decode,
+    decode_jwt,
+    mint_jwt,
+    resource_metadata_url,
+    tamper,
+)
 from mcp_attest.policy import policy_from_dict  # noqa: E402
 from mcp_attest.targets import parse_target  # noqa: E402
 
@@ -367,6 +373,65 @@ class OAuthWithoutPolicyTest(unittest.TestCase):
         result = run_conformance(target, policy, RunOptions(timeout=15.0))
         self.assertEqual([], [f for f in result.findings if f.check.startswith("AT-OAUTH-")])
         self.assertTrue(any("no oauth block" in note for note in result.skipped))
+
+
+class ResourceMetadataUrlTest(unittest.TestCase):
+    """The challenge header must be read the way RFC 9728 writes it.
+
+    ``resource_metadata`` is one of the parameters of the challenge, so a
+    server may name it first, and a quoted value may carry commas of its own.
+    The harness used to split the header on commas and compare the text before
+    the first ``=``, which lost the URL whenever the parameter came first.
+    """
+
+    def test_a_parameter_named_first_is_read(self) -> None:
+        header = 'Bearer resource_metadata="https://as.example/.well-known/oauth-protected-resource"'
+        self.assertEqual(
+            "https://as.example/.well-known/oauth-protected-resource",
+            resource_metadata_url(header),
+        )
+
+    def test_a_parameter_after_another_one_is_read(self) -> None:
+        header = 'Bearer realm="orders", resource_metadata="https://as.example/meta"'
+        self.assertEqual("https://as.example/meta", resource_metadata_url(header))
+
+    def test_an_unquoted_value_is_read(self) -> None:
+        self.assertEqual(
+            "https://as.example/meta",
+            resource_metadata_url("resource_metadata=https://as.example/meta"),
+        )
+
+    def test_a_comma_inside_the_quoted_value_is_kept(self) -> None:
+        header = 'Bearer resource_metadata="https://as.example/meta?a=1,2"'
+        self.assertEqual("https://as.example/meta?a=1,2", resource_metadata_url(header))
+
+    def test_a_header_without_the_parameter_names_nothing(self) -> None:
+        self.assertEqual("", resource_metadata_url('Bearer realm="orders"'))
+
+    def test_the_parameter_inside_another_value_is_not_a_parameter(self) -> None:
+        header = 'Bearer error="invalid_token", error_description="see resource_metadata=https://as.example/meta"'
+        self.assertEqual("", resource_metadata_url(header))
+
+    def test_the_name_is_read_case_insensitively(self) -> None:
+        header = 'Bearer RESOURCE_METADATA="https://as.example/meta"'
+        self.assertEqual("https://as.example/meta", resource_metadata_url(header))
+
+
+class ResourceMetadataFirstServerTest(OAuthBase):
+    """A server that names resource_metadata first must not be called out.
+
+    The harness used to report AT-OAUTH-008 against a server that does say
+    where its authorization server is, because the URL was lost on the way.
+    """
+
+    def test_no_finding_when_the_parameter_comes_first(self) -> None:
+        port = free_port()
+        proc = start_server(port, "--resource-metadata-first")
+        self.addCleanup(stop_server, proc)
+        policy = make_policy(port)
+        target = parse_target(None, "http://127.0.0.1:%d/mcp" % port, timeout=15.0)
+        result = run_conformance(target, policy, RunOptions(timeout=15.0))
+        self.assertEqual([], [(f.check, f.title) for f in result.findings if f.check == "AT-OAUTH-008"])
 
 
 if __name__ == "__main__":
