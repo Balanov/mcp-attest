@@ -351,12 +351,60 @@ def http_request(
         return HttpProbeResult(status=0, headers={}, body="unreachable: %s" % exc)
 
 
+def _auth_params(www_authenticate: str) -> list[tuple[str, str]]:
+    """The auth-params of a ``WWW-Authenticate`` header, as (name, value) pairs.
+
+    A challenge is a scheme followed by parameters: ``Bearer realm="orders",
+    resource_metadata="https://example/.well-known/oauth-protected-resource"``.
+    The scheme stands in front of the first parameter, and a quoted value may
+    carry commas of its own, so the header is read character by character
+    instead of being split on commas.
+    """
+    params: list[tuple[str, str]] = []
+    text = www_authenticate or ""
+    index, size = 0, len(text)
+    while index < size:
+        start = index
+        while index < size and text[index] not in "=,":
+            index += 1
+        name = text[start:index].strip()
+        value = ""
+        if index < size and text[index] == "=":
+            index += 1
+            if index < size and text[index] == '"':
+                index += 1
+                quoted: list[str] = []
+                while index < size and text[index] != '"':
+                    quoted.append(text[index])
+                    index += 1
+                index += 1
+                value = "".join(quoted)
+            else:
+                start = index
+                while index < size and text[index] != ",":
+                    index += 1
+                value = text[start:index].strip()
+        if name:
+            # The scheme shares the field with the first parameter:
+            # "Bearer resource_metadata" names the parameter "resource_metadata".
+            params.append((name.split()[-1].lower(), value))
+        while index < size and text[index] != ",":
+            index += 1
+        index += 1
+    return params
+
+
 def resource_metadata_url(www_authenticate: str) -> str:
-    """The URL a ``WWW-Authenticate`` header points at, if it names one."""
-    for part in www_authenticate.split(","):
-        key, _, value = part.strip().partition("=")
-        if key.strip().lower() == "resource_metadata":
-            return value.strip().strip('"')
+    """The URL a ``WWW-Authenticate`` header points at, if it names one.
+
+    RFC 9728 lists ``resource_metadata`` among the parameters of the challenge,
+    so a server may name it first: ``Bearer
+    resource_metadata="https://example/.well-known/oauth-protected-resource"``.
+    The parameter is matched by name, and a quoted value may carry commas.
+    """
+    for name, value in _auth_params(www_authenticate):
+        if name == "resource_metadata":
+            return value.strip()
     return ""
 
 
