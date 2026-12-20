@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## [1.3.2] — 2026-12-19
+
+### Fixed
+
+- The `WWW-Authenticate` header is now read the way RFC 9728 writes it. `resource_metadata` is one of
+  the parameters of the challenge, so a server that names it first — `Bearer resource_metadata="https://…"` —
+  is no longer reported as not saying where its authorization server is.
+
+### Changed
+
+- The README now shows a stars badge, points at the weekly measurement of the public MCP
+  registry, and adds the track links, so the page a visitor lands on says what the project
+  measures and where to follow it.
+
 ## [1.3.1] — 2026-12-04
 
 ### Added
