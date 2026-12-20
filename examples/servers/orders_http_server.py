@@ -154,6 +154,7 @@ class Handler(BaseHTTPRequestHandler):
     no_issuer_check = False
     no_scope_check = False
     no_resource_metadata = False
+    resource_metadata_first = False
     no_pkce = False
     no_redirect_check = False
     no_state = False
@@ -275,7 +276,13 @@ class Handler(BaseHTTPRequestHandler):
     def authenticate_header(self) -> str:
         if self.no_resource_metadata:
             return 'Bearer realm="orders"'
-        return 'Bearer realm="orders", resource_metadata="%s/.well-known/oauth-protected-resource"' % self.base_url
+        metadata = "%s/.well-known/oauth-protected-resource" % self.base_url
+        if self.resource_metadata_first:
+            # RFC 9728 names resource_metadata among the parameters of the
+            # challenge, and a server may put it first: the harness has to
+            # read that form too.
+            return 'Bearer resource_metadata="%s"' % metadata
+        return 'Bearer realm="orders", resource_metadata="%s"' % metadata
 
     def refuse(self, message_id, code: int = -32001) -> None:
         self.send_response(401)
@@ -502,6 +509,7 @@ def main() -> int:
     parser.add_argument("--no-issuer-check", action="store_true")
     parser.add_argument("--no-scope-check", action="store_true")
     parser.add_argument("--no-resource-metadata", action="store_true")
+    parser.add_argument("--resource-metadata-first", action="store_true")
     parser.add_argument("--no-pkce", action="store_true")
     parser.add_argument("--no-redirect-check", action="store_true")
     parser.add_argument("--no-state", action="store_true")
@@ -523,6 +531,7 @@ def main() -> int:
     Handler.no_issuer_check = args.no_issuer_check
     Handler.no_scope_check = args.no_scope_check
     Handler.no_resource_metadata = args.no_resource_metadata
+    Handler.resource_metadata_first = args.resource_metadata_first
     Handler.no_pkce = args.no_pkce
     Handler.no_redirect_check = args.no_redirect_check
     Handler.no_state = args.no_state
