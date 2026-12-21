@@ -1,10 +1,10 @@
 # MCP server posture
 
-Measured on 2026-12-15 against the official MCP registry (https://registry.modelcontextprotocol.io/v0/servers).
+Measured on 2026-12-21 against the official MCP registry (https://registry.modelcontextprotocol.io/v0/servers).
 
 ## The sample
 
-The registry lists 1774 server(s) that publish a Streamable HTTP remote, at their
+The registry lists 1767 server(s) that publish a Streamable HTTP remote, at their
 latest version. The measurement covers every 20 of them in the registry's order,
 so it spreads over the whole name space instead of over the names that happen
 to sort first, and it is reproducible: the same stride picks the same servers
@@ -15,18 +15,18 @@ tomorrow.
 | | |
 |---|---|
 | servers measured | 89 |
-| answered the handshake | 86 |
-| unreachable | 3 |
-| accepted a session with no credentials | 41 |
-| refused a session with no credentials | 45 |
-| of the open ones, returned a tool manifest | 41 |
-| of the open ones, expose a shell, file, network or database tool | 26 |
-| tools in the open servers | 688 |
-| sensitive tools in the open servers | 98 |
-| publish protected resource metadata | 56 |
+| answered the handshake | 88 |
+| unreachable | 1 |
+| accepted a session with no credentials | 45 |
+| refused a session with no credentials | 43 |
+| of the open ones, returned a tool manifest | 45 |
+| of the open ones, expose a shell, file, network or database tool | 22 |
+| tools in the open servers | 667 |
+| sensitive tools in the open servers | 85 |
+| publish protected resource metadata | 49 |
 
-Of the 86 servers that answered, 41 (47.7%) opened a session with no credentials
-at all, and 26 of the 41 that returned a manifest expose a tool that reaches a
+Of the 88 servers that answered, 45 (51.1%) opened a session with no credentials
+at all, and 22 of the 45 that returned a manifest expose a tool that reaches a
 shell, a file, a URL or a database.
 
 ## Method
