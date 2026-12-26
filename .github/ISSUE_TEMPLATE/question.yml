@@ -1,0 +1,23 @@
+name: Question
+description: Ask how mcp-attest is used, or how to do something with it
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions are welcome. If the answer belongs in the documentation, it will end up there.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you want to know
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Context
+      description: Version, platform, and what you have already tried
+    validations:
+      required: false
